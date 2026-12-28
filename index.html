@@ -820,7 +820,23 @@
         statusText.textContent = wakeMode ? 'PASSIVE SCAN: "HEY VISION"' : 'TAP HOLOGRAM TO ENGAGE';
       }
     }
+  let visionBooted = false;
+  function bootVisionGreeting() {
+    if (visionBooted) return;
+    visionBooted = true;
+    try {
+      if (typeof playHudChime === 'function') playHudChime(660);
+    } catch (_) {}
+    try {
+      if (typeof speak === 'function') speak('System online, sir.');
+    } catch (_) {}
+  }
 
+  window.addEventListener('load', () => {
+    setTimeout(bootVisionGreeting, 400);
+  });
+  document.addEventListener('pointerdown', bootVisionGreeting, { once: true });
+    
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
