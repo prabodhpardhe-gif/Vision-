@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.prabodhpardhe_gif.twa",
+        "sha256_cert_fingerprints": ["11:80:4F:C1:AE:56:80:30:10:83:50:34:57:CD:05:24:18:56:CA:DC:2B:A6:6E:D4:D4:09:C9:62:00:BE:94:A8"]
+      }
+    }]
